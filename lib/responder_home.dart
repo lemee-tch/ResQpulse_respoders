@@ -3002,6 +3002,15 @@ class _IncidentDetailScreenState extends State<_IncidentDetailScreen> {
       !_isUnderReview &&
       incident['status'] == 'responding';
 
+  /// The notes about this team's own part in the incident: MDRRMO sent the
+  /// report back, a saved report that isn't sent yet, and the backup request
+  /// with MDRRMO's answer. They show at the top, before the details, for the
+  /// same responder the buttons at the bottom (START NAVIGATING, SUBMIT
+  /// REPORT, REQUEST BACKUP) show for: one who has joined an incident that
+  /// is still open.
+  bool get _showTeamNotes =>
+      _iHaveJoined && !_isMswd && !_isResolved && !_isUnderReview;
+
   /// REQUEST BACKUP: which team(s) and what's needed, sent to MDRRMO
   /// ([_BackupRequestSheet]).
   Future<void> _openBackupSheet() async {
@@ -3154,7 +3163,7 @@ class _IncidentDetailScreenState extends State<_IncidentDetailScreen> {
     );
   }
 
-  /// Orange note under the report button when MDRRMO sent it back.
+  /// Orange note at the top when MDRRMO sent the report back.
   Widget _returnedNote(String reason) {
     return Container(
       width: double.infinity,
@@ -3248,8 +3257,8 @@ class _IncidentDetailScreenState extends State<_IncidentDetailScreen> {
     );
   }
 
-  /// Small amber note under the report button while a saved report hasn't
-  /// been sent to MDRRMO.
+  /// Small amber note at the top while a saved report hasn't been sent to
+  /// MDRRMO.
   Widget _initialReportNote(String text) {
     return Container(
       width: double.infinity,
@@ -3280,7 +3289,8 @@ class _IncidentDetailScreenState extends State<_IncidentDetailScreen> {
   }
 
   /// The latest backup request and MDRRMO's answer, for the team on it
-  /// (item 55): waiting, on the way, or can't send.
+  /// (item 55): waiting, on the way, or can't send. Shown at the top, before
+  /// the details.
   Widget _backupStatus(Map<String, dynamic> backup) {
     final String status = (backup['status'] ?? '').toString();
     final List<String> asked = _teamCodes(backup['teams']);
@@ -4310,6 +4320,27 @@ class _IncidentDetailScreenState extends State<_IncidentDetailScreen> {
                   _backupCallBanner(_backupCall!),
                   const SizedBox(height: 16),
                 ],
+                // The team's own notes come before the details below, with the
+                // ones above: MDRRMO sent the report back, a saved report that
+                // isn't sent yet, and the backup request with MDRRMO's answer
+                // (item 55). The buttons they go with stay at the bottom.
+                if (_showTeamNotes) ...[
+                  if (_returnReason != null) ...[
+                    _returnedNote(_returnReason!),
+                    const SizedBox(height: 16),
+                  ] else if (_hasInitialReport) ...[
+                    _initialReportNote(
+                      'Your Initial report is saved but not sent to MDRRMO '
+                      'yet. Send it with UPDATE & SEND REPORT — MDRRMO '
+                      'reviews it, then closes the incident.',
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                  if (_latestBackup != null) ...[
+                    _backupStatus(_latestBackup!),
+                    const SizedBox(height: 16),
+                  ],
+                ],
 
                 // ── Where ──
                 _DetailSection(
@@ -4632,24 +4663,9 @@ class _IncidentDetailScreenState extends State<_IncidentDetailScreen> {
                   ),
                   const SizedBox(height: 12),
                   _reportButton(),
-                  if (_returnReason != null) ...[
-                    const SizedBox(height: 12),
-                    _returnedNote(_returnReason!),
-                  ] else if (_hasInitialReport) ...[
-                    const SizedBox(height: 12),
-                    _initialReportNote(
-                      'Your Initial report is saved but not sent to MDRRMO '
-                      'yet. Send it with UPDATE & SEND REPORT — MDRRMO '
-                      'reviews it, then closes the incident.',
-                    ),
-                  ],
-                  // Backup (item 55): the latest request and MDRRMO's
-                  // answer, and REQUEST BACKUP — one request waits at a
-                  // time.
-                  if (_latestBackup != null) ...[
-                    const SizedBox(height: 12),
-                    _backupStatus(_latestBackup!),
-                  ],
+                  // Backup (item 55): REQUEST BACKUP — one request waits at
+                  // a time. The latest request and MDRRMO's answer are in
+                  // the notes at the top.
                   if (_canRequestBackup && !_backupWaiting) ...[
                     const SizedBox(height: 12),
                     _requestBackupButton(again: _latestBackup != null),
