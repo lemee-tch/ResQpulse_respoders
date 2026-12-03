@@ -1,17 +1,78 @@
-# responders
+APP_NAME=Laravel
+APP_ENV=local
+APP_KEY=base64:d9c1ggrtwqKSTFC3u9jDpWKpBwFhfmJvTmgraA54hno=
+APP_DEBUG=true
+APP_URL=http://localhost
 
-A new Flutter project.
+APP_LOCALE=en
+APP_FALLBACK_LOCALE=en
+APP_FAKER_LOCALE=en_US
 
-## Getting Started
+APP_TIMEZONE=Asia/Manila
 
-This project is a starting point for a Flutter application.
+APP_MAINTENANCE_DRIVER=file
+# APP_MAINTENANCE_STORE=database
 
-A few resources to get you started if this is your first Flutter project:
+# PHP_CLI_SERVER_WORKERS=4
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+BCRYPT_ROUNDS=12
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+LOG_CHANNEL=stack
+LOG_STACK=single
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=debug
+
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=u334393706_resqpulse_db
+DB_USERNAME=u334393706_resqpulse
+DB_PASSWORD=Resqpulse11!
+
+SESSION_DRIVER=database
+SESSION_LIFETIME=120
+SESSION_ENCRYPT=false
+SESSION_PATH=/
+SESSION_DOMAIN=null
+
+BROADCAST_CONNECTION=log
+FILESYSTEM_DISK=local
+QUEUE_CONNECTION=database
+
+CACHE_STORE=database
+# CACHE_PREFIX=
+
+MEMCACHED_HOST=127.0.0.1
+
+REDIS_CLIENT=phpredis
+REDIS_HOST=127.0.0.1
+REDIS_PASSWORD=null
+REDIS_PORT=6379
+
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_DEFAULT_REGION=us-east-1
+AWS_BUCKET=
+AWS_USE_PATH_STYLE_ENDPOINT=false
+
+VITE_APP_NAME="${APP_NAME}"
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=dev.consolacion@gmail.com
+MAIL_PASSWORD=dzhftklerqmrgrma
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=dev.consolacion@gmail.com
+MAIL_FROM_NAME="ResQPulse - MDRRMO Rosales"
+
+FIREBASE_CREDENTIALS=storage/app/firebase-service-account.json
+
+GOOGLE_MAPS_API_KEY=AIzaSyB0RoxoiA1VKwEw0Kk1WTEFJaT1QZEBXHk
+GEMINI_API_KEY=AQ.Ab8RN6L8ndpK2TsjWbCEYYBgz4FgLuXjbpWpCFh0mURwG5kJZg
+GEMINI_VISION_MODEL=gemini-3.1-flash-lite
+
+SMS_DRIVER=none
+SEMAPHORE_API_KEY=7c8ad4283f7bb1419c5c406411cedd10
+SEMAPHORE_SENDER_NAME=RESQPULSE
+SMS_DAILY_LIMIT=100
